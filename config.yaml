@@ -1,0 +1,66 @@
+# config.yaml
+# -----------
+# Fill in your Zotero credentials and adjust settings, then run:
+#   python main.py --config config.yaml
+#
+# Credentials can also be passed as environment variables (they take precedence):
+#   export ZOTERO_ID=12345678
+#   export ZOTERO_KEY=AB5tZ877...
+
+# ── Zotero ──────────────────────────────────────────────────────────────────
+zotero:
+  # Your NUMERIC user ID (not your username).
+  # Find it at: https://www.zotero.org/settings/keys
+  # It looks like: 12345678
+  user_id: ""
+
+  # API key with read-only access.
+  # Create one at: https://www.zotero.org/settings/keys → "Create new private key"
+  api_key: ""
+
+  # Restrict to specific Zotero collections using glob patterns.
+  # null = use your entire library (recommended).
+  # Examples:
+  #   include_path: ["2025/**"]          # papers in your "2025" collection
+  #   include_path: ["CV/**", "NLP/**"]  # multiple top-level collections
+  include_path: null
+
+# ── Embedding model ──────────────────────────────────────────────────────────
+embedding:
+  # HuggingFace model for abstract embedding. Downloaded automatically on first run.
+  # Fast + reliable (recommended):
+  #   BAAI/bge-small-en-v1.5               (~130 MB, no custom code needed)
+  # Larger / better alternatives:
+  #   BAAI/bge-large-en-v1.5               (~1.3 GB)
+  #   sentence-transformers/all-mpnet-base-v2 (~420 MB)
+  model: "BAAI/bge-large-en-v1.5"
+
+  # Reduce if you run into GPU/CPU memory errors.
+  batch_size: 64
+
+# ── Ranking ───────────────────────────────────────────────────────────────────
+ranking:
+  # Number of top-ranked papers to include in the HTML report.
+  # 200 is a good default for a 2-day conference visit.
+  top_k: 200
+
+# ── File paths ────────────────────────────────────────────────────────────────
+paths:
+  cvpr_json:   "cvpr2026_papers.json"  # already scraped — leave as-is
+  zotero_json: "zotero_papers.json"    # auto-created on first run, then cached
+  ranked_json: "ranked_papers.json"    # intermediate ranked output
+  report_html: "report.html"           # final HTML report to open in browser
+
+# ── Cache ─────────────────────────────────────────────────────────────────────
+cache:
+  # true  = reuse zotero_papers.json if it exists (faster subsequent runs)
+  # false = always re-fetch from the Zotero API
+  zotero: true
+
+# ── Metadata enrichment (optional) ───────────────────────────────────────────
+enrich:
+  # Set to true to add oral/highlight/award-candidate flags from the Excel sheet.
+  # Can also be triggered at runtime with: python main.py --enrich
+  # If false (default), all papers are treated as posters in the report.
+  enabled: false
+  excel: "Posters Orals .xlsx"  # path to the Excel file

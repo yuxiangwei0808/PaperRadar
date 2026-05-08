@@ -1,0 +1,24 @@
+# Personal data — do not commit
+zotero_papers.json        # contains your private Zotero library
+ranked_papers.json        # intermediate output derived from your library
+report.html               # generated report
+
+# Scraped CVPR data (large, reproducible)
+cvpr2026_papers.json
+test_sample.json
+
+# Config with credentials
+# Uncomment the line below if you store your Zotero keys in config.yaml
+# config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
