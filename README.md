@@ -1,8 +1,10 @@
 # PaperRadar 📡
 
-**PaperRadar** recommends conference papers you may be interested in, ranked by semantic similarity to your personal **Zotero library**. It outputs a self-contained, searchable HTML report you can browse before attending.
+**PaperRadar**  recommends conference papers you may be interested in, ranked by semantic similarity to your personal **Zotero library**. It outputs a self-contained, searchable HTML report you can browse before attending.
 
 Currently supports **CVPR 2026** (4,069 papers scraped and ready to use). Inspired by [zotero-arxiv-daily](https://github.com/TideDra/zotero-arxiv-daily).
+
+![PaperRadar preview](assets/front.png)
 
 ---
 

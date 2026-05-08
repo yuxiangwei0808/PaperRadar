@@ -12,11 +12,11 @@ zotero:
   # Your NUMERIC user ID (not your username).
   # Find it at: https://www.zotero.org/settings/keys
   # It looks like: 12345678
-  user_id: ""
+  user_id: "10872385"
 
   # API key with read-only access.
   # Create one at: https://www.zotero.org/settings/keys → "Create new private key"
-  api_key: ""
+  api_key: "gpaMruBWRg6V6QyappZrcINc"
 
   # Restrict to specific Zotero collections using glob patterns.
   # null = use your entire library (recommended).
